@@ -183,7 +183,13 @@ function drawCliffScene(ctx, state, t) {
   ctx.quadraticCurveTo(1030, 380, 1090, 600);
   ctx.closePath();
   ctx.fill();
-  drawLighthouse(ctx, 955, 330, 0.9, state.flags.lightLamp);
+  // warm light spilling from the lighthouse door, behind the tower
+  const doorGlow = ctx.createRadialGradient(955, 300, 10, 955, 300, 200);
+  doorGlow.addColorStop(0, 'rgba(255, 200, 110, 0.22)');
+  doorGlow.addColorStop(1, 'rgba(255, 200, 110, 0)');
+  ctx.fillStyle = doorGlow;
+  ctx.fillRect(755, 100, 400, 400);
+  drawLighthouse(ctx, 955, 340, 0.7, state.flags.lightLamp);
   // cliff path: warm earth, stones, grass tufts
   ctx.fillStyle = '#4a3626';
   ctx.beginPath();
@@ -275,12 +281,6 @@ function drawCliffScene(ctx, state, t) {
   ctx.fill();
   ctx.fillStyle = '#2c4030';
   ctx.fillRect(1098, 330, 34, 170);
-  // door frame glow spilling from inside
-  const glow = ctx.createLinearGradient(880, 150, 1030, 520);
-  glow.addColorStop(0, 'rgba(255, 200, 110, 0.12)');
-  glow.addColorStop(1, 'rgba(255, 200, 110, 0.30)');
-  ctx.fillStyle = glow;
-  ctx.fillRect(880, 150, 150, 370);
   // Kiki the cat, sitting by the basket
   drawKiki(ctx, 365, 525, t, state.flags.feedKiki);
 }
@@ -384,6 +384,12 @@ function drawStairsScene(ctx, state, t) {
   ctx.lineTo(775, 290);
   ctx.stroke();
   // spiral stairs rising to the lamp room — the focal point
+  ctx.strokeStyle = '#2e1f12';
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.moveTo(985, 515);
+  ctx.lineTo(1175, 140);
+  ctx.stroke();
   ctx.fillStyle = '#4a3220';
   for (let i = 0; i < 9; i++) {
     const y = 520 - i * 44;
@@ -415,34 +421,34 @@ function drawStairsScene(ctx, state, t) {
   ctx.fill();
   // dusty shelf with the oil can
   ctx.fillStyle = '#5d4028';
-  ctx.fillRect(180, 320, 170, 14);
+  ctx.fillRect(330, 320, 170, 14);
   ctx.fillStyle = '#6b4a2a';
-  ctx.fillRect(190, 334, 8, 40);
-  ctx.fillRect(332, 334, 8, 40);
+  ctx.fillRect(340, 334, 8, 40);
+  ctx.fillRect(482, 334, 8, 40);
   if (!state.flags.oilTaken) {
     ctx.fillStyle = '#7d6608';
     ctx.beginPath();
-    ctx.moveTo(230, 280);
-    ctx.lineTo(230, 320);
-    ctx.lineTo(270, 320);
-    ctx.lineTo(270, 280);
-    ctx.quadraticCurveTo(270, 268, 258, 268);
-    ctx.lineTo(242, 268);
-    ctx.quadraticCurveTo(230, 268, 230, 280);
+    ctx.moveTo(380, 280);
+    ctx.lineTo(380, 320);
+    ctx.lineTo(420, 320);
+    ctx.lineTo(420, 280);
+    ctx.quadraticCurveTo(420, 268, 408, 268);
+    ctx.lineTo(392, 268);
+    ctx.quadraticCurveTo(380, 268, 380, 280);
     ctx.fill();
     ctx.strokeStyle = '#4a3c05';
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(258, 268);
-    ctx.lineTo(272, 256);
+    ctx.moveTo(408, 268);
+    ctx.lineTo(422, 256);
     ctx.stroke();
   }
   ctx.fillStyle = '#8a7a5a';
   ctx.beginPath();
-  ctx.arc(310, 300, 18, 0, Math.PI * 2);
+  ctx.arc(460, 300, 18, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = '#6b5a3a';
-  ctx.fillRect(296, 296, 28, 8);
+  ctx.fillRect(446, 296, 28, 8);
   // rug and the loose floorboard
   ctx.fillStyle = '#7a2e2e';
   ctx.beginPath();

@@ -27,6 +27,9 @@ state.audioMuted = false;
 const audio = createAudio();
 const view = { time: state.time ?? 0, showAllLabels: Boolean(shot), mouseX: null, mouseY: null };
 
+// A read-only handle for automated play-testing (used by the test script).
+window.__gameState = () => state;
+
 if (shot) {
   // A screenshot preset is a still: fixed clock, labels on, one frame.
   view.time = state.time;

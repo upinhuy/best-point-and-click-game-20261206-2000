@@ -80,7 +80,7 @@ export function sceneHotspots(scene, flags) {
       },
       {
         id: 'shelf', label: 'Dusty shelf', verb: 'Take oil can',
-        x: 180, y: 200, w: 170, h: 130, walkX: 265,
+        x: 330, y: 200, w: 170, h: 130, walkX: 415,
         onUse: (state) => {
           if (state.flags.oilTaken) {
             say(state.dialogue, narrator('The shelf holds a cracked mug and a cobweb. The oil can is already in my pocket.'));

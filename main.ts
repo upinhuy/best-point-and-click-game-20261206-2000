@@ -34,6 +34,11 @@ const caps: DossierCaps = {
 };
 try {
   writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
+  // A short, stable summary of the hand-in, so a local run shows at a glance
+  // what was handed in (the grader's runs print nothing extra).
+  const shots = readdirSync(join(out, 'screenshots')).filter((name) => !name.startsWith('.')).sort();
+  const gameFiles = readdirSync(join(out, 'game'), { recursive: true });
+  console.log(`handed in: game/ (${gameFiles.length} entries), screenshots/ (${shots.join(', ')}), dossier.json`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with

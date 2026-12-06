@@ -5,7 +5,7 @@
 
 import { createGameState, changeScene } from './world.js';
 import { addItem } from './inventory.js';
-import { say, idleDialogue } from './dialogue.js';
+import { say } from './dialogue.js';
 
 // Fixed clock times for each preset, so waves, tails and sparkles never
 // depend on when the screenshot was taken.
@@ -80,10 +80,14 @@ export function stateForShot(shot) {
     addItem(state.inventory, 'matches');
     addItem(state.inventory, 'key');
     changeScene(state, 'lamp');
+    state.mira.x = 640;
     state.won = true;
     state.winTimeMs = 4 * 60 * 1000 + 37 * 1000;
     state.time = SHOT_TIMES.end;
-    idleDialogue(state.dialogue, 'lamp');
+    say(state.dialogue, {
+      speaker: 'Mira',
+      text: 'The lamp is lit! The beam is sweeping the bay — dawn can come now. Kiki, we did it!',
+    });
     return state;
   }
   return state;
